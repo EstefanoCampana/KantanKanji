@@ -1,6 +1,8 @@
 "use client";
 
-import Text from "@/utils/languages.json";
+import Home from "@/utils/home.json";
+import Settings from "@/utils/settings.json";
+import CustomDrill from "@/utils/settingsDrill.json";
 
 import {
   createContext,
@@ -12,11 +14,13 @@ import {
 } from "react";
 import { useSettings } from "./SettingsContext";
 import { getKanji } from "../services/kantankanji-services";
+import { useNavigation } from "./NavigationContext";
 
 const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const { settings } = useSettings();
+  const { currentRoute } = useNavigation();
   const [textArray, setTextArray] = useState([]);
   const [kanji, setKanji] = useState([]);
   const [isJp, setIsJp] = useState(false);
@@ -35,18 +39,29 @@ export function LanguageProvider({ children }) {
     loadKanji();
   }, []);
 
+  const checkTab = (tab) => {
+    switch (tab) {
+      case "settings":
+        return Settings;
+      case "customDrill":
+        return CustomDrill;
+      default:
+        return Home;
+    }
+  };
+
   useEffect(() => {
     const checkLanguage = () => {
       if (settings.general["language"] === "english") {
-        setTextArray(Text.english);
+        setTextArray(checkTab(currentRoute).english);
         setIsJp(false);
       } else if (settings.general["language"] === "japanese") {
-        setTextArray(Text.japanese);
+        setTextArray(checkTab(currentRoute).japanese);
         setIsJp(true);
       }
     };
     checkLanguage();
-  }, [settings]);
+  }, [settings, currentRoute]);
 
   return (
     <LanguageContext.Provider

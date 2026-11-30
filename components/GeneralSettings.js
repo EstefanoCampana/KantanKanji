@@ -25,38 +25,6 @@ const OPTIONS = [
       { label: "Input", value: "input" },
     ],
   },
-  {
-    label: "Gameplay",
-    setting: "gameplay2",
-    values: [
-      { label: "Furigana", value: "furigana" },
-      { label: "Input", value: "input" },
-    ],
-  },
-  {
-    label: "Gameplay",
-    setting: "gameplay3",
-    values: [
-      { label: "Furigana", value: "furigana" },
-      { label: "Input", value: "input" },
-    ],
-  },
-  {
-    label: "Gameplay",
-    setting: "gameplay4",
-    values: [
-      { label: "Furigana", value: "furigana" },
-      { label: "Input", value: "input" },
-    ],
-  },
-  {
-    label: "Gameplay",
-    setting: "gameplay5",
-    values: [
-      { label: "Furigana", value: "furigana" },
-      { label: "Input", value: "input" },
-    ],
-  },
 ];
 
 export default function GeneralSettings() {

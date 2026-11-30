@@ -1,3 +1,4 @@
+import { useLanguage } from "@/app/context/LanguageContext";
 import PageLayout from "./PageLayout";
 
 export default function Settings({
@@ -10,7 +11,9 @@ export default function Settings({
   small,
   buttonActions,
 }) {
-  const VISIBLE_COUNT = 5;
+  const { textArray } = useLanguage();
+
+  const VISIBLE_COUNT = options.length <= 2 ? 2 : 5;
 
   const visibleStart = Math.min(
     Math.max(selectedSection - VISIBLE_COUNT + 1, 0),
@@ -32,8 +35,8 @@ export default function Settings({
   };
 
   return (
-    <PageLayout title={"Settings"}>
-      <div className="flex flex-col flex-1 items-center text-center gap-2 overflow-y-hidden">
+    <PageLayout title={textArray[0]}>
+      <div className="flex flex-col flex-1 items-center text-center gap-2 overflow-y-hidden min-h-0">
         {visibleOptions.map((option, index) => {
           const id = visibleStart + index;
 

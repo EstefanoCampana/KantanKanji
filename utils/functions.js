@@ -1,3 +1,5 @@
+import { useLanguage } from "@/app/context/LanguageContext";
+
 // Fisher-Yates shuffle
 export function shuffleArray(array) {
   const shuffled = [...array];
@@ -55,4 +57,35 @@ export function filterKana(data, settings) {
     // AND: All three groups must match
     return matchesType && matchesRow && matchesCategory;
   });
+}
+
+export function renderFurigana(text, kanjiArray, isHydrated, regex) {
+  const kanaArray = Array.from(text.matchAll(regex));
+  const kanjiToRender = [];
+
+  while (isHydrated) {
+    for (let j = 0; j < kanaArray.length; j++) {
+      let kana = kanaArray[j];
+      let text = kana[0];
+      let char = text[0];
+      for (let i = 0; i < text.length; i++) {
+        if (kanjiArray.find((chara) => chara.character === char)) {
+          kanjiToRender.push({
+            reading:
+              kanjiArray[
+                kanjiArray.findIndex((chara) => chara.character === char)
+              ].reading,
+            character:
+              kanjiArray[
+                kanjiArray.findIndex((chara) => chara.character === char)
+              ].character,
+          });
+          char = text[i + 1];
+        } else {
+          char += text[i + 1];
+        }
+      }
+    }
+    return kanjiToRender;
+  }
 }

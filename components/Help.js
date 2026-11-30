@@ -2,6 +2,7 @@
 import Link from "next/link";
 import CheckJapaneseLayoutComp from "./CheckJapaneseLayout";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Title } from "./Text";
 
 export default function Help() {
   const [index, setIndex] = useState(0);
@@ -89,7 +90,7 @@ export default function Help() {
 function ExplanationPage({ title, children }) {
   return (
     <div className="flex-1 px-2">
-      <p className="text-3xl text-center m-2 font-black">{title}</p>
+      <Title text={title} />
       {children}
     </div>
   );

@@ -20,8 +20,16 @@ import GeneralSettings from "@/components/GeneralSettings";
 import SentenceStructure from "@/components/SentenceStructure";
 import ParticlePractice from "@/components/ParticlePractice";
 
-import { Title } from "@/components/Text";
+import { MainTitle, Title } from "@/components/Text";
 import Loading from "@/components/Loading";
+import {
+  MouseLeft,
+  RectangleHorizontal,
+  SquareChevronDown,
+  SquareChevronLeft,
+  SquareChevronRight,
+  SquareChevronUp,
+} from "lucide-react";
 
 const OPTIONS = ["Start", "Settings", "Help"];
 
@@ -38,9 +46,9 @@ export default function Home() {
     (option) => {
       console.log("Selected:", option);
       const routes = {
-        Start: "games",
-        Settings: "settings",
-        Help: "help",
+        0: "games",
+        1: "settings",
+        2: "help",
       };
 
       if (routes[option]) {
@@ -53,7 +61,7 @@ export default function Home() {
     (event) => {
       switch (event.key.toLowerCase()) {
         case "enter":
-          selectOption(OPTIONS[selected]);
+          selectOption(selected);
           break;
 
         case "arrowup":
@@ -77,33 +85,73 @@ export default function Home() {
     <main className="flex flex-col items-center min-h-screen p-2 overflow-hidden">
       <div className="flex flex-1 w-full flex-col bg-amber-50 p-10 rounded-2xl overflow-hidden">
         {currentRoute === "home" && (
-          <div className="flex flex-1 flex-col items-center mb-auto">
+          <div className="flex flex-1 flex-col justify-evenly items-center">
             <div className="flex flex-row text-center">
-              <Title text={textArray[0]} />
+              <MainTitle text={textArray[0]} small={small} />
             </div>
-            <div className="w-full md:w-1/2 mt-auto">
-              {OPTIONS.map((option, id) => (
-                <Option
-                  key={id}
-                  text={option}
-                  selected={selected === id}
-                  action={() => {
-                    setSelected(id);
-                    selectOption(option);
-                  }}
-                ></Option>
-              ))}
+            <div className="w-full h-full md:w-1/2 my-auto">
+              <Option
+                text={textArray[1]}
+                selected={selected === 0}
+                action={() => {
+                  setSelected(0);
+                  selectOption(0);
+                }}
+              />
+              <Option
+                text={textArray[2]}
+                selected={selected === 1}
+                action={() => {
+                  setSelected(1);
+                  selectOption(1);
+                }}
+              />
+              <Option
+                text={textArray[3]}
+                selected={selected === 2}
+                action={() => {
+                  setSelected(2);
+                  selectOption(2);
+                }}
+              />
             </div>
             {/* Bottom instructions */}
-            <div className="flex w-full mt-auto justify-between text-amber-50 md:text-black text-lg">
-              <div className="flex flex-col">
-                <p>← / → / ↑ / ↓ - Move</p>
-                <p>Enter - Select</p>
-                <p>Left Click - Select</p>
+            <div className="flex-row w-full mt-auto hidden md:flex text-lg text-black">
+              {/*Keyboard Controls*/}
+              <div className="flex flex-row gap-2 mr-auto">
+                <div className="flex border-2 border-black p-2 text-[50px] gap-5">
+                  <div className="flex flex-row items-baseline">
+                    <SquareChevronLeft size={35} />
+                    <div>
+                      <SquareChevronUp size={35} />
+                      <SquareChevronDown size={35} />
+                    </div>
+                    <SquareChevronRight size={35} />
+                  </div>
+                  <p className="ml-auto self-center font-bold">
+                    {textArray[4]}
+                  </p>
+                </div>
+                <div className="flex border-2 border-black p-2 text-[50px] gap-5">
+                  <div className="flex flex-row items-center">
+                    <RectangleHorizontal size={50} />
+                  </div>
+                  <p className="ml-auto self-center font-bold">
+                    {textArray[5]}
+                  </p>
+                </div>
               </div>
 
-              <div></div>
+              {/*Mouse Controls*/}
+              <div className="flex border-2 border-black p-2 text-[50px] gap-5">
+                <div className="flex flex-row items-center">
+                  <MouseLeft size={50} />
+                </div>
+                <p className="ml-auto self-center font-bold">{textArray[5]}</p>
+              </div>
             </div>
+
+            <div></div>
           </div>
         )}
         <div
@@ -183,7 +231,7 @@ export default function Home() {
 function Option({ text, selected = false, action }) {
   return (
     <button
-      className={`text-black border border-black p-6 my-2 w-full text-center ${selected ? `bg-white ring-4 ring-cyan-600` : `bg-gray-300 text-black`}`}
+      className={`text-black text-2xl border border-black p-6 my-2 w-full text-center ${selected ? `bg-white ring-4 ring-cyan-600` : `bg-gray-300 text-black`}`}
       onClick={action}
     >
       {text}
