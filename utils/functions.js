@@ -60,8 +60,11 @@ export function filterKana(data, settings) {
 }
 
 export function renderFurigana(text, kanjiArray, isHydrated, regex) {
+  if (text == undefined || text == null) return;
+
   const kanaArray = Array.from(text.matchAll(regex));
   const kanjiToRender = [];
+
   while (isHydrated) {
     for (let j = 0; j < kanaArray.length; j++) {
       let kana = kanaArray[j];

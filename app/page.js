@@ -35,16 +35,12 @@ import {
   SquareChevronUp,
 } from "lucide-react";
 
-const OPTIONS = ["Start", "Settings", "Help"];
-
 export default function Home() {
   const { currentRoute, navigate } = useNavigation();
   const small = useMediaQuery("(max-width: 768px)");
   const { textArray, isHydrated } = useLanguage();
 
-  const { selected, setSelected, moveSelection } = useMenuNavigation(
-    OPTIONS.length,
-  );
+  const { selected, setSelected, moveSelection } = useMenuNavigation(3);
 
   const selectOption = useCallback(
     (option) => {
@@ -132,9 +128,7 @@ export default function Home() {
                     </div>
                     <SquareChevronRight size={35} />
                   </div>
-                  <p className="ml-auto self-center font-bold">
-                    {textArray[4]}
-                  </p>
+                  <Text text={textArray[4]} size="l" />
                 </div>
                 <div className="flex border-2 border-black p-2 text-[50px] gap-5">
                   <div className="flex flex-row items-center">
@@ -147,18 +141,16 @@ export default function Home() {
                       <LetterR size={8} />
                     </div>
                   </div>
-                  <p className="ml-auto self-center font-bold">
-                    {textArray[5]}
-                  </p>
+                  <Text text={textArray[5]} size="l" />
                 </div>
               </div>
 
               {/*Mouse Controls*/}
-              <div className="flex border-2 border-black p-2 text-[50px] gap-5">
+              <div className="flex border-2 border-black p-2 gap-5">
                 <div className="flex flex-row items-center">
                   <MouseLeft size={50} />
                 </div>
-                <p className="ml-auto self-center font-bold">{textArray[5]}</p>
+                <Text text={textArray[5]} size="l" />
               </div>
             </div>
 
@@ -242,10 +234,10 @@ export default function Home() {
 function Option({ text, selected = false, action }) {
   return (
     <button
-      className={`text-black border border-black p-6 my-2 w-full text-center ${selected ? `bg-white ring-4 ring-cyan-600` : `bg-gray-300`}`}
+      className={`text-black border border-black py-8 my-2 w-full text-center ${selected ? `bg-white ring-4 ring-cyan-600` : `bg-gray-300`}`}
       onClick={action}
     >
-      <Text text={text} />
+      <Text text={text} size="l" />
     </button>
   );
 }
