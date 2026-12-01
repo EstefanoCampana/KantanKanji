@@ -20,9 +20,13 @@ import GeneralSettings from "@/components/GeneralSettings";
 import SentenceStructure from "@/components/SentenceStructure";
 import ParticlePractice from "@/components/ParticlePractice";
 
-import { MainTitle, Title } from "@/components/Text";
+import { MainTitle, Text, Title } from "@/components/Text";
 import Loading from "@/components/Loading";
 import {
+  LetterE,
+  LetterN,
+  LetterR,
+  LetterT,
   MouseLeft,
   RectangleHorizontal,
   SquareChevronDown,
@@ -86,7 +90,7 @@ export default function Home() {
       <div className="flex flex-1 w-full flex-col bg-amber-50 p-10 rounded-2xl overflow-hidden">
         {currentRoute === "home" && (
           <div className="flex flex-1 flex-col justify-evenly items-center">
-            <div className="flex flex-row text-center">
+            <div className="flex flex-row text-center mt-10 md:mt-0">
               <MainTitle text={textArray[0]} small={small} />
             </div>
             <div className="w-full h-full md:w-1/2 my-auto">
@@ -134,7 +138,14 @@ export default function Home() {
                 </div>
                 <div className="flex border-2 border-black p-2 text-[50px] gap-5">
                   <div className="flex flex-row items-center">
-                    <RectangleHorizontal size={50} />
+                    <RectangleHorizontal className="relative" size={50} />
+                    <div className="flex flex-row ml-1 absolute">
+                      <LetterE size={8} />
+                      <LetterN size={8} />
+                      <LetterT size={8} />
+                      <LetterE size={8} />
+                      <LetterR size={8} />
+                    </div>
                   </div>
                   <p className="ml-auto self-center font-bold">
                     {textArray[5]}
@@ -231,10 +242,10 @@ export default function Home() {
 function Option({ text, selected = false, action }) {
   return (
     <button
-      className={`text-black text-2xl border border-black p-6 my-2 w-full text-center ${selected ? `bg-white ring-4 ring-cyan-600` : `bg-gray-300 text-black`}`}
+      className={`text-black border border-black p-6 my-2 w-full text-center ${selected ? `bg-white ring-4 ring-cyan-600` : `bg-gray-300`}`}
       onClick={action}
     >
-      {text}
+      <Text text={text} />
     </button>
   );
 }

@@ -2,7 +2,7 @@ export default function Furigana({ kana, reading, size }) {
   const checkSize = (size) => {
     switch (size) {
       case "xl":
-        return "text-[75px]";
+        return "text-[75px] font-bold";
       default:
         return "text-4xl";
     }
@@ -16,13 +16,13 @@ export default function Furigana({ kana, reading, size }) {
     }
   };
   return (
-    <div className="flex-1 text-center relative">
-      <p
-        className={`${checkFuriganaSize(size)} font-light text-black tracking-[2px] absolute left-0 right-0 top-[-20]`}
+    <ruby className={`${checkSize(size)} text-black`}>
+      {kana}
+      <rt
+        className={`${checkFuriganaSize(size)} font-light text-black text-center`}
       >
         {reading}
-      </p>
-      <p className={`${checkSize(size)} text-black font-bold`}>{kana}</p>
-    </div>
+      </rt>
+    </ruby>
   );
 }
