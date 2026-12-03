@@ -1,5 +1,6 @@
 import { useLanguage } from "@/app/context/LanguageContext";
 import PageLayout from "./PageLayout";
+import { SubTitle, Text } from "./Text";
 
 export default function Settings({
   options,
@@ -13,7 +14,7 @@ export default function Settings({
 }) {
   const { textArray } = useLanguage();
 
-  const VISIBLE_COUNT = options.length <= 2 ? 2 : 5;
+  const VISIBLE_COUNT = options.length <= 3 ? 3 : 5;
 
   const visibleStart = Math.min(
     Math.max(selectedSection - VISIBLE_COUNT + 1, 0),
@@ -27,7 +28,9 @@ export default function Settings({
 
   const checkSettingsSource = (source, settings, option, button) => {
     if (source === "general") {
-      return settings.general[option.setting]?.includes(button.value);
+      if (settings.general[option.setting] == null || undefined) return;
+
+      return settings.general[option.setting] == button.value;
     }
     if (source === "customDrill") {
       return settings.customDrill[option.setting]?.includes(button.value);
@@ -49,7 +52,7 @@ export default function Settings({
                   : "bg-transparent"
               } text-black`}
             >
-              <p className="text-xl font-semibold">{option.label}</p>
+              <SubTitle text={option?.label} />
               <div
                 className={`${small ? "grid grid-cols-2" : "flex flex-row"} h-full items-center gap-2 p-2`}
               >
@@ -79,7 +82,7 @@ export default function Settings({
                       className={`p-2 border border-black h-full w-full  ${start ? "col-span-2 bg-black text-white" : isSelected ? "bg-amber-400 font-bold" : "bg-white text-black"}
                     ${isFocused ? "ring-4 ring-blue-500" : ""}`}
                     >
-                      {button.label}
+                      <Text text={button.label} size="sm" />
                     </button>
                   );
                 })}

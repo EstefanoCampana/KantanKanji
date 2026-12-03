@@ -1,6 +1,12 @@
+import { useSettings } from "@/app/context/SettingsContext";
+
 export default function Furigana({ kana, reading, size }) {
+  const { settings } = useSettings();
+
   const checkSize = (size) => {
     switch (size) {
+      case "sm":
+        return "text-xl";
       case "xl":
         return "text-[75px] font-black";
       case "l":
@@ -11,6 +17,8 @@ export default function Furigana({ kana, reading, size }) {
   };
   const checkFuriganaSize = (size) => {
     switch (size) {
+      case "sm":
+        return "text-md";
       case "xl":
         return "text-[25px]";
       case "l":
@@ -22,11 +30,13 @@ export default function Furigana({ kana, reading, size }) {
   return (
     <ruby className={`${checkSize(size)} text-black`}>
       {kana}
-      <rt
-        className={`${checkFuriganaSize(size)} font-light text-black text-center`}
-      >
-        {reading}
-      </rt>
+      {settings.general["furigana"] == "true" && (
+        <rt
+          className={`${checkFuriganaSize(size)} font-light text-black text-center`}
+        >
+          {reading}
+        </rt>
+      )}
     </ruby>
   );
 }

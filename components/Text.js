@@ -20,7 +20,7 @@ export function MainTitle({ text, small }) {
             />
           );
         })}
-      <p className={`${small ? "text-2xl" : "text-[75px]"} text-black`}>
+      <p className={`${small ? "text-4xl" : "text-[75px]"} text-black`}>
         {isJp
           ? text.split(REGEX)[1]
           : text.slice(0, Array.from(text.matchAll(REGEX))[0]?.index)}
@@ -60,6 +60,29 @@ export function Title({ text }) {
   );
 }
 
+export function SubTitle({ text }) {
+  const { kanji, isJp, isHydrated } = useLanguage();
+  const furiganaToRender = renderFurigana(text, kanji, isHydrated, REGEX);
+  return (
+    <div className="text-black text-center font-semibold text-xl">
+      {furiganaToRender?.length > 0 ? (
+        furiganaToRender.map((kanji, id) => {
+          return (
+            <Furigana
+              key={id}
+              kana={kanji?.character}
+              reading={kanji?.reading}
+              size="sm"
+            />
+          );
+        })
+      ) : (
+        <p className="text-center">{text}</p>
+      )}
+    </div>
+  );
+}
+
 export function Text({ text, size }) {
   const { kanji, isJp, isHydrated } = useLanguage();
 
@@ -68,7 +91,7 @@ export function Text({ text, size }) {
   const checkSize = (size) => {
     switch (size) {
       case "sm":
-        return "text-sm";
+        return "text-xl";
       case "l":
         return "text-4xl";
       case "xl":

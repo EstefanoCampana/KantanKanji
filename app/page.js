@@ -86,7 +86,7 @@ export default function Home() {
       <div className="flex flex-1 w-full flex-col bg-amber-50 p-10 rounded-2xl overflow-hidden">
         {currentRoute === "home" && (
           <div className="flex flex-1 flex-col justify-evenly items-center">
-            <div className="flex flex-row text-center mt-10 md:mt-0">
+            <div className="flex flex-row items-center text-center mt-10 md:mt-0">
               <MainTitle text={textArray[0]} small={small} />
             </div>
             <div className="w-full h-full md:w-1/2 my-auto">
@@ -178,7 +178,6 @@ export default function Home() {
         {currentRoute === "help" && (
           <div className="flex flex-col flex-1">
             <BackButton />
-            <Help />
           </div>
         )}
         <div

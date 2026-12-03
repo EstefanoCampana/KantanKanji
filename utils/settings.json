@@ -1,4 +1,4 @@
 {
-    "english":["Settings"],
-    "japanese":["設定"]
+    "english":["Settings","Language","English","Japanese", "Furigana","Yes","No","Input","Text","Selection"],
+    "japanese":["設定","言語","英語","日本語","振り仮名","はい","いいえ","入力","テキスト","選択"]
 }

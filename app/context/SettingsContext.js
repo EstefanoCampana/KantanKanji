@@ -15,7 +15,8 @@ const STORAGE_KEY = "kantankanji-settings";
 const INITIAL_SETTINGS = {
   general: {
     language: "english",
-    gameplay: ["furigana"],
+    furigana: "true",
+    input: "text",
   },
   customDrill: {
     kanaTypes: ["hiragana"],

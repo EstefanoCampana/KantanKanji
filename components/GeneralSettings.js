@@ -7,27 +7,37 @@ import { useCallback } from "react";
 import { useSettings } from "@/app/context/SettingsContext";
 import { useMediaQuery } from "./UseMediaQuery";
 import Settings from "./Settings";
-
-const OPTIONS = [
-  {
-    label: "Language",
-    setting: "language",
-    values: [
-      { label: "English", value: "english" },
-      { label: "Japanese", value: "japanese" },
-    ],
-  },
-  {
-    label: "Gameplay",
-    setting: "gameplay",
-    values: [
-      { label: "Furigana", value: "furigana" },
-      { label: "Input", value: "input" },
-    ],
-  },
-];
+import { useLanguage } from "@/app/context/LanguageContext";
+import Loading from "./Loading";
 
 export default function GeneralSettings() {
+  const { textArray, isHydrated } = useLanguage();
+  const OPTIONS = [
+    {
+      label: textArray[1],
+      setting: "language",
+      values: [
+        { label: textArray[2], value: "english" },
+        { label: textArray[3], value: "japanese" },
+      ],
+    },
+    {
+      label: textArray[4],
+      setting: "furigana",
+      values: [
+        { label: textArray[5], value: "true" },
+        { label: textArray[6], value: "false" },
+      ],
+    },
+    {
+      label: textArray[7],
+      setting: "input",
+      values: [
+        { label: textArray[8], value: "text" },
+        { label: textArray[9], value: "selection" },
+      ],
+    },
+  ];
   const { selected, setSelected, moveSelection } = useMenuNavigation(
     OPTIONS.length,
   );
@@ -42,7 +52,7 @@ export default function GeneralSettings() {
 
   const { currentRoute, navigate } = useNavigation();
 
-  const { settings, updateGeneralSetting, isHydrated } = useSettings();
+  const { settings, updateGeneralSetting } = useSettings();
 
   const small = useMediaQuery("(max-width: 768px)");
 
@@ -112,7 +122,7 @@ export default function GeneralSettings() {
 
   useKeyboard(handleKeyboard, currentRoute === "settings");
 
-  if (!isHydrated) return null;
+  if (!isHydrated) return <Loading />;
 
   return (
     <Settings
