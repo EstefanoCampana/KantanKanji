@@ -62,41 +62,40 @@ export function filterKana(data, settings) {
 export function renderFurigana(text, kanjiArray, isHydrated, regex) {
   if (text == undefined || text == null) return;
 
+  const hiraRegex = new RegExp("[ぁ-ゔ]", "u");
+
   const kanaArray = Array.from(text.matchAll(regex));
   const kanjiToRender = [];
-
-  //console.log(kanaArray);
+  const hiraArray = kanaArray[0]?.input.match(hiraRegex);
 
   while (isHydrated) {
     for (let j = 0; j < kanaArray.length; j++) {
       let kana = kanaArray[j];
       let text = kana[0];
       let char = text[0];
+
       for (let i = 0; i < text.length; i++) {
         if (kanjiArray.find((chara) => chara.character === char)) {
-          if (char == text[0]) {
-            char = text[i + 1];
+          if (char == text[0] && text.length > 1) {
+            char += text[i + 1];
+            continue;
           }
-          if (kanjiArray.find((chara) => chara.character === char)) {
-            kanjiToRender.push({
-              reading:
-                kanjiArray[
-                  kanjiArray.findIndex((chara) => chara.character === char)
-                ].reading,
-              character:
-                kanjiArray[
-                  kanjiArray.findIndex((chara) => chara.character === char)
-                ].character,
-            });
-          }
-
+          kanjiToRender.push({
+            reading:
+              kanjiArray[
+                kanjiArray.findIndex((chara) => chara.character === char)
+              ].reading,
+            character:
+              kanjiArray[
+                kanjiArray.findIndex((chara) => chara.character === char)
+              ].character,
+          });
           char = text[i + 1];
         } else {
           char += text[i + 1];
         }
       }
     }
-
     return kanjiToRender;
   }
 }

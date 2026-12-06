@@ -12,7 +12,7 @@ export default function Furigana({ kana, reading, size }) {
       case "l":
         return "text-[50px] font-bold";
       default:
-        return "text-4xl";
+        return "text-4xl font-black";
     }
   };
   const checkFuriganaSize = (size) => {

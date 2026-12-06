@@ -20,7 +20,7 @@ export function MainTitle({ text, small }) {
             />
           );
         })}
-      <p className={`${small ? "text-4xl" : "text-[75px]"} text-black`}>
+      <p className={`${small ? "text-xl" : "text-[75px]"} text-black`}>
         {isJp
           ? text.split(REGEX)[1]
           : text.slice(0, Array.from(text.matchAll(REGEX))[0]?.index)}
