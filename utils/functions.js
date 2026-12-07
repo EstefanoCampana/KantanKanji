@@ -74,12 +74,14 @@ export function renderFurigana(text, kanjiArray, isHydrated, regex) {
       let text = kana[0];
       let char = text[0];
 
+      if (text.length % 2 == 0) {
+        char += text[0 + 1];
+      } else if (text.length % 2 != 0) {
+        char = text;
+      }
+
       for (let i = 0; i < text.length; i++) {
         if (kanjiArray.find((chara) => chara.character === char)) {
-          if (char == text[0] && text.length > 1) {
-            char += text[i + 1];
-            continue;
-          }
           kanjiToRender.push({
             reading:
               kanjiArray[
@@ -90,9 +92,10 @@ export function renderFurigana(text, kanjiArray, isHydrated, regex) {
                 kanjiArray.findIndex((chara) => chara.character === char)
               ].character,
           });
-          char = text[i + 1];
+
+          char = text[i + 2];
         } else {
-          char += text[i + 1];
+          char += text[i + 2];
         }
       }
     }
