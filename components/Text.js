@@ -64,7 +64,7 @@ export function SubTitle({ text }) {
   const { kanji, isJp, isHydrated } = useLanguage();
   const furiganaToRender = renderFurigana(text, kanji, isHydrated, REGEX);
   return (
-    <div className="text-black text-center font-semibold text-xl">
+    <div className="text-center font-semibold text-xl">
       {furiganaToRender?.length > 0 ? (
         furiganaToRender.map((kanji, id) => {
           return (

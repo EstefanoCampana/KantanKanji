@@ -5,16 +5,8 @@ import { useMediaQuery } from "./UseMediaQuery";
 import { useNavigation } from "@/app/context/NavigationContext";
 import { useKeyboard } from "@/app/context/KeyboardContext";
 import { useMenuNavigation } from "@/app/hooks/useMenuNavigation";
-
-const GAMES = [
-  "Kana Basics",
-  "Kana Drill",
-  "Sentence Structure",
-  "Practice Particle",
-  "Practice Kanji",
-  "Practice Writing",
-  "Practice Reading",
-];
+import { useLanguage } from "@/app/context/LanguageContext";
+import Loading from "./Loading";
 
 const THUMBNAILS = [
   "/placeholder.png",
@@ -27,10 +19,10 @@ const THUMBNAILS = [
 ];
 
 const GAME_ROUTES = {
-  "Kana Drill": "drill",
-  "Sentence Structure": "sentence",
-  "Practice Particle": "particle",
-  "Practice Kanji": "kanji",
+  1: "drill",
+  2: "sentence",
+  3: "particle",
+  4: "kanji",
 };
 
 export default function Game() {
@@ -38,6 +30,10 @@ export default function Game() {
   const smallScreen = useMediaQuery("(max-width: 768px)");
 
   const { navigate, currentRoute } = useNavigation();
+
+  const { textArray, isHydrated } = useLanguage();
+
+  const GAMES = useMemo(() => textArray.map((game) => game), [textArray]);
 
   //Game selected from the games array.
   const { selected, setSelected, moveSelection } = useMenuNavigation(
@@ -69,7 +65,7 @@ export default function Game() {
     (event) => {
       switch (event.key.toLowerCase()) {
         case "enter":
-          selectGame(GAMES[selected]);
+          selectGame(selected);
           break;
 
         case "arrowleft":
@@ -88,6 +84,8 @@ export default function Game() {
   );
 
   useKeyboard(handleKeyboard, currentRoute === "games");
+  if (!isHydrated) return <Loading />;
+
   return (
     <div className="flex flex-col flex-1 min-h-0">
       <div className="grid grid-cols-3 flex-1 min-h-0 gap-4">
@@ -101,7 +99,7 @@ export default function Game() {
               selected={selected === actualIndex}
               action={() => {
                 setSelected(actualIndex);
-                selectGame(game);
+                selectGame(actualIndex);
               }}
               image={THUMBNAILS[actualIndex]}
             />

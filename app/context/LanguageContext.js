@@ -2,6 +2,7 @@
 
 import Home from "@/utils/home.json";
 import Settings from "@/utils/settings.json";
+import Games from "@/utils/games.json";
 import CustomDrill from "@/utils/settingsDrill.json";
 
 import {
@@ -43,6 +44,8 @@ export function LanguageProvider({ children }) {
     switch (tab) {
       case "settings":
         return Settings;
+      case "games":
+        return Games;
       case "customDrill":
         return CustomDrill;
       default:

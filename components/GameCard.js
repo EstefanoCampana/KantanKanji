@@ -1,5 +1,6 @@
 import { formatTime } from "@/utils/functions";
 import Image from "next/image";
+import { SubTitle } from "./Text";
 
 export function GameCard({
   image,
@@ -23,9 +24,9 @@ export function GameCard({
           sizes="(max-width:768px) 100vw, 250px"
         ></Image>
       </div>
-      <div className="flex py-2 text-center justify-center shrink-0">
+      <div className="flex text-center justify-center shrink-0">
         <h1 className="font-black">
-          {title} <br />
+          <SubTitle text={title} />
           {bestTime != null && (
             <p className="font-medium">{formatTime(bestTime)}</p>
           )}
