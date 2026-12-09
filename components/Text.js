@@ -20,7 +20,7 @@ export function MainTitle({ text, small }) {
             />
           );
         })}
-      <p className={`${small ? "text-xl" : "text-[75px]"} text-black`}>
+      <p className={`${small ? "text-xl" : "text-[75px]"}`}>
         {isJp
           ? text.split(REGEX)[1]
           : text.slice(0, Array.from(text.matchAll(REGEX))[0]?.index)}
@@ -44,7 +44,7 @@ export function MainTitle({ text, small }) {
 export function Title({ text }) {
   const { kanji, isJp, isHydrated } = useLanguage();
   return (
-    <div className="text-black text-center font-black text-4xl">
+    <div className="text-center font-black text-4xl">
       {isJp
         ? renderFurigana(text, kanji, isHydrated, REGEX).map((kanji, id) => {
             return (
@@ -102,7 +102,7 @@ export function Text({ text, size }) {
   };
   return (
     <div
-      className={`${checkSize(size)} flex flex-col justify-center text-black text-center`}
+      className={`${checkSize(size)} flex flex-col justify-center text-center`}
     >
       {furiganaToRender?.length > 0 ? (
         furiganaToRender.map((kanji, id) => {

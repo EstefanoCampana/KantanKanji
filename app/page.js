@@ -82,7 +82,7 @@ export default function Home() {
   useKeyboard(handleKeyboard, currentRoute === "home");
   if (!isHydrated) return <Loading />;
   return (
-    <main className="flex flex-col items-center min-h-screen p-2 overflow-hidden">
+    <main className="flex flex-col items-center min-h-screen p-2 overflow-hidden text-black">
       <div className="flex flex-1 w-full flex-col bg-amber-50 p-10 rounded-2xl overflow-hidden">
         {currentRoute === "home" && (
           <div className="flex flex-1 flex-col justify-evenly items-center">

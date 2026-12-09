@@ -6,56 +6,7 @@ import { useCallback } from "react";
 import { useSettings } from "@/app/context/SettingsContext";
 import { useMediaQuery } from "@/components/UseMediaQuery";
 import Settings from "../Settings";
-
-const OPTIONS = [
-  {
-    label: "",
-    setting: "quick",
-    values: [
-      { label: "Select All", value: "selectAll" },
-      { label: "Deselect All", value: "deselectAll" },
-    ],
-  },
-  {
-    label: "Kana Type",
-    setting: "kanaTypes",
-    values: [
-      { label: "Hiragana", value: "hiragana" },
-      { label: "Katakana", value: "katakana" },
-    ],
-  },
-  {
-    label: "Kana Row",
-    setting: "kanaRows",
-    values: [
-      { label: "あ-row", value: "arow" },
-      { label: "か-row", value: "karow" },
-      { label: "さ-row", value: "sarow" },
-      { label: "た-row", value: "tarow" },
-      { label: "な-row", value: "narow" },
-      { label: "は-row", value: "harow" },
-      { label: "ま-row", value: "marow" },
-      { label: "や-row", value: "yarow" },
-      { label: "ら-row", value: "rarow" },
-      { label: "わ-row", value: "warow" },
-    ],
-  },
-  {
-    label: "Kana Category",
-    setting: "kanaCategories",
-    values: [
-      { label: "Gojuon", value: "gojuon" },
-      { label: "Dakuon", value: "dakuon" },
-      { label: "Han Dakuon", value: "handakuon" },
-      { label: "Yoon", value: "yoon" },
-    ],
-  },
-  {
-    label: "",
-    setting: "start",
-    values: [{ label: "Start", value: "start" }],
-  },
-];
+import { useLanguage } from "@/app/context/LanguageContext";
 
 const CATEGORY_ROWS = {
   gojuon: [
@@ -88,6 +39,57 @@ function getAvailableRows(selectedCategories) {
 }
 
 export default function KanaDrillSettings() {
+  const { textArray, isHydrated } = useLanguage();
+  const OPTIONS = [
+    {
+      label: "",
+      setting: "quick",
+      values: [
+        { label: textArray[1], value: "selectAll" },
+        { label: textArray[2], value: "deselectAll" },
+      ],
+    },
+    {
+      label: textArray[3],
+      setting: "kanaTypes",
+      values: [
+        { label: textArray[4], value: "hiragana" },
+        { label: textArray[5], value: "katakana" },
+      ],
+    },
+    {
+      label: textArray[6],
+      setting: "kanaRows",
+      values: [
+        { label: textArray[7], value: "arow" },
+        { label: textArray[8], value: "karow" },
+        { label: textArray[9], value: "sarow" },
+        { label: textArray[10], value: "tarow" },
+        { label: textArray[11], value: "narow" },
+        { label: textArray[12], value: "harow" },
+        { label: textArray[13], value: "marow" },
+        { label: textArray[14], value: "yarow" },
+        { label: textArray[15], value: "rarow" },
+        { label: textArray[16], value: "warow" },
+      ],
+    },
+    {
+      label: textArray[17],
+      setting: "kanaCategories",
+      values: [
+        { label: textArray[18], value: "gojuon" },
+        { label: textArray[19], value: "dakuon" },
+        { label: textArray[20], value: "handakuon" },
+        { label: textArray[21], value: "yoon" },
+      ],
+    },
+    {
+      label: "",
+      setting: "start",
+      values: [{ label: textArray[22], value: "start" }],
+    },
+  ];
+
   const { selected, setSelected, moveSelection } = useMenuNavigation(
     OPTIONS.length,
   );
@@ -102,8 +104,7 @@ export default function KanaDrillSettings() {
 
   const { currentRoute, navigate } = useNavigation();
 
-  const { settings, toggleDrillSetting, updateDrillSettings, isHydrated } =
-    useSettings();
+  const { settings, toggleDrillSetting, updateDrillSettings } = useSettings();
 
   const availableRows = getAvailableRows(settings.customDrill.kanaCategories);
 

@@ -28,12 +28,10 @@ export default function Furigana({ kana, reading, size }) {
     }
   };
   return (
-    <ruby className={`${checkSize(size)} text-black`}>
+    <ruby className={`${checkSize(size)}`}>
       {kana}
       {settings.general["furigana"] == "true" && (
-        <rt
-          className={`${checkFuriganaSize(size)} font-light text-black text-center`}
-        >
+        <rt className={`${checkFuriganaSize(size)} font-light text-center`}>
           {reading}
         </rt>
       )}

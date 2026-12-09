@@ -24,7 +24,7 @@ export function GameCard({
           sizes="(max-width:768px) 100vw, 250px"
         ></Image>
       </div>
-      <div className="flex text-center justify-center shrink-0">
+      <div className="flex py-2 text-center justify-center shrink-0">
         <h1 className="font-black">
           <SubTitle text={title} />
           {bestTime != null && (
